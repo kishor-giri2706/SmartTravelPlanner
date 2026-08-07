@@ -1,0 +1,15 @@
+@AuthService_HostAddress = http://localhost:5062
+
+GET {{AuthService_HostAddress}}/api/databaseTest
+Accept: application/json
+
+###
+POST {{AuthService_HostAddress}}/api/auth/register
+Content-Type: application/json
+
+{
+  "firstName": "Giri",
+  "lastName": "H",
+  "email": "giri@example.com",
+  "password": "Travel@123"
+}
