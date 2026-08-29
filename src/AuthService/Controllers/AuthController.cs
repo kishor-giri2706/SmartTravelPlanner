@@ -1,6 +1,9 @@
 ﻿using AuthService.Features.Auth.Login;
 using AuthService.Features.Auth.Register;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using System.IdentityModel.Tokens.Jwt;
+using System.Security.Claims;
 
 namespace AuthService.Controllers;
 
@@ -34,5 +37,18 @@ public class AuthController : ControllerBase
             request,
             cancellationToken);
         return Ok(response);
+    }
+
+    [Authorize]
+    [HttpGet("me")]
+    public IActionResult me()
+    {
+        return Ok(new
+        {
+            message = "You are authenticated",
+            userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value,
+            email = User.FindFirst(JwtRegisteredClaimNames.Email)?.Value
+
+        });
     }
 }

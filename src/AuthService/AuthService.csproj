@@ -18,7 +18,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Features\Auth\RefreshToken\" />
     <Folder Include="Features\Auth\Logout\" />
     <Folder Include="Configurations\" />
     <Folder Include="Extensions\" />

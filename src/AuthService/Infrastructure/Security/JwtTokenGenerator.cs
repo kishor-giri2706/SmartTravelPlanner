@@ -4,6 +4,7 @@ using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
+using System.Text;
 
 namespace AuthService.Infrastructure.Security;
 
@@ -29,7 +30,21 @@ public class JwtTokenGenerator : IJwtTokenGenerator
             new(ClaimTypes.NameIdentifier,user.Id.ToString())
         };
 
-        var keyBytes = Convert.FromBase64String(_jwtSettings.Key);
+        if (string.IsNullOrWhiteSpace(_jwtSettings.Key))
+        {
+            throw new InvalidOperationException("JWT key is missing. Configure Jwt:Key or JwtSettings:Key in user secrets.");
+        }
+
+        byte[] keyBytes;
+
+        try
+        {
+            keyBytes = Convert.FromBase64String(_jwtSettings.Key);
+        }
+        catch (FormatException)
+        {
+            keyBytes = Encoding.UTF8.GetBytes(_jwtSettings.Key);
+        }
 
         var securityKey = new SymmetricSecurityKey(keyBytes);
 

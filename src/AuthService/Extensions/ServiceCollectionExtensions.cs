@@ -5,7 +5,6 @@ using AuthService.Infrastructure.Repositories;
 using AuthService.Infrastructure.Security;
 using AuthService.Repositories;
 using FluentValidation;
-using Microsoft.Extensions.DependencyInjection;
 
 namespace AuthService.Extensions;
 

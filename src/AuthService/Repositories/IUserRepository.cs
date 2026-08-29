@@ -9,4 +9,6 @@ public interface IUserRepository
     Task<User?> GetByEmailAsync(string normalizedEmail);
 
     Task CreateAsync(User user);
+
+    Task<User?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default);
 }

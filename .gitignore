@@ -1,0 +1,6 @@
+.gitattributes
+.vs/
+src/AuthService/AuthService.csproj.user
+src/AuthService/Features/Auth/RefreshToken/
+src/AuthService/bin/
+src/AuthService/obj/

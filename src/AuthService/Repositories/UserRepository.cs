@@ -102,4 +102,28 @@ public class UserRepository : IUserRepository
 
         await connection.ExecuteAsync(sql, user);
     }
+
+    public async Task<User?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default)
+    {
+        const string sql = """
+        SELECT Id,
+               FirstName,
+               LastName,
+               Email,
+               NormalizedEmail,
+               PasswordHash,
+               IsEmailVerified,
+               IsActive,
+               CreatedAtUtc,
+               UpdatedAtUtc
+        FROM dbo.Users
+        WHERE Id = @Id
+        """;
+
+        using var connection = _connectionFactory.CreateConnection();
+
+        return await connection.QuerySingleOrDefaultAsync<User>(
+            sql,
+            new { Id = id });
+    }
 }
